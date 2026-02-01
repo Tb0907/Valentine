@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Valentinstag für Clarea 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffe6f0, #fff);
+  font-family: "Comic Sans MS", cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 45px;
+  border-radius: 35px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  max-width: 420px;
+  position: relative;
+}
+
+h1 {
+  color: #ff4d88;
+  font-size: 2.4rem;
+}
+
+p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+}
+
+.cats {
+  font-size: 2.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.buttons {
+  position: relative;
+  height: 130px;
+}
+
+button {
+  font-size: 1.2rem;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: absolute;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#no {
+  background: #ddd;
+  color: #555;
+  left: 60%;
+  top: 65px;
+}
+
+/* ROSE */
+.rose {
+  font-size: 4rem;
+  animation: grow 3s ease forwards;
+}
+
+@keyframes grow {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1.4); opacity: 1; }
+}
+
+/* FLOWERS */
+.flower {
+  position: absolute;
+  font-size: 2rem;
+  animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-100px) rotate(0); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* FIREWORKS */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  border-radius: 50%;
+  animation: boom 1.2s ease-out forwards;
+}
+
+@keyframes boom {
+  to {
+    transform: scale(18);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="cats">🐱🐱💐🐱🐱</div>
+  <h1>Clarea 💖</h1>
+  <p>Willst du mein<br><strong>Valentinstag-Date</strong> sein? 🌹</p>
+
+  <div class="buttons">
+    <button id="yes">Ja 🥰</button>
+    <button id="no">Nein 🙄</button>
+  </div>
+
+  <!-- Spotify Embed -->
+  <iframe
+    style="border-radius:12px; margin-top:25px"
+    src="https://open.spotify.com/embed/track/3USxtqRwSYz57Ewm6wWRMp?utm_source=generator"
+    width="100%"
+    height="80"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+
+// Nein läuft weg
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 260 - 130;
+  const y = Math.random() * 120 - 60;
+  const scale = Math.random() * 0.5 + 0.4;
+  noBtn.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+});
+
+// JA = ROSE + FEUERWERK
+yesBtn.addEventListener("click", () => {
+  card.innerHTML = `
+    <h1>Ich wusste es 🥹💘</h1>
+    <p>Ich freu mich unendlich auf unser Date ✨</p>
+    <div class="rose">🌹</div>
+  `;
+
+  // Feuerwerk
+  for (let i = 0; i < 25; i++) {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = Math.random() * 100 + "vw";
+    fw.style.top = Math.random() * 100 + "vh";
+    fw.style.background = ["#ff4d88","#ffd1dc","#fff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1200);
+  }
+});
+
+// Blumenregen
+const flowers = ["🌸","🌷","🌼"];
+setInterval(() => {
+  const f = document.createElement("div");
+  f.className = "flower";
+  f.innerText = flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left = Math.random()*100 + "vw";
+  f.style.animationDuration = 4 + Math.random()*4 + "s";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 8000);
+}, 450);
+</script>
+
+</body>
+</html>
